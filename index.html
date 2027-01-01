@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <link rel="apple-touch-icon" href="icon.jpg" />
-  <meta name="theme-color" content="#18181b" />
+  <meta name="theme-color" content="#0f0f12" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,124 +28,192 @@
   <style>
     body {
       background-color: #09090b;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(249, 115, 22, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(234, 88, 12, 0.08), transparent 60%);
+      background-attachment: fixed;
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    input[type="range"] {
-      accent-color: #f97316;
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(24, 24, 27, 0.88) 0%, rgba(16, 16, 19, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
     }
+
+    .stat-tile {
+      background: rgba(9, 9, 11, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Custom slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #27272a;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      border: 2px solid #fff7ed;
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
+      cursor: pointer;
+    }
+
     .tab-active {
-      background-color: #f97316;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
       color: #09090b;
       font-weight: 700;
+      box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.45);
     }
+
     .pill-active {
-      background-color: rgba(249, 115, 22, 0.18) !important;
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.24) 0%, rgba(234, 88, 12, 0.14) 100%) !important;
       border-color: #f97316 !important;
       color: #fb923c !important;
       font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.2), 0 4px 12px -4px rgba(249, 115, 22, 0.35);
     }
     .pill-active span {
       color: #fdba74 !important;
     }
+
+    input[type="number"]:focus, select:focus {
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+    }
   </style>
 </head>
-<body class="min-h-screen pb-14">
+<body class="min-h-screen pb-16">
   <div class="max-w-lg mx-auto px-4 pt-5 space-y-5">
 
     <!-- Header -->
     <header class="flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img src="icon.jpg" alt="Pizza & Sourdough" class="w-11 h-11 rounded-xl border border-zinc-800 object-cover bg-zinc-900" onerror="this.style.display='none'" />
+      <div class="flex items-center gap-3.5">
+        <div class="relative">
+          <img src="icon.jpg" alt="Pizza & Sourdough" class="w-12 h-12 rounded-2xl border border-orange-500/30 object-cover bg-zinc-900 shadow-lg shadow-orange-950/40" onerror="this.style.display='none'" />
+        </div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight text-zinc-100">Deeg Calculator</h1>
-          <p class="text-xs text-zinc-400">Pizza &amp; Zuurdesem · Praktische NL-gewichten</p>
+          <h1 class="text-xl font-extrabold tracking-tight text-zinc-50 leading-tight">
+            Deeg <span class="text-orange-400">Calculator</span>
+          </h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Pizza &amp; Zuurdesem · NL-gewichten</p>
         </div>
       </div>
-      <button id="resetBtn" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200 transition">
-        Reset
+      <button id="resetBtn" class="text-xs font-medium px-3.5 py-2 rounded-xl border border-white/10 bg-zinc-900/80 text-zinc-300 hover:text-white hover:border-orange-500/40 transition active:scale-95">
+        ↺ Reset
       </button>
     </header>
 
     <!-- Hoofd-tabbladen -->
-    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
-      <button id="tabPizzaBtn" class="py-2.5 rounded-xl text-sm transition tab-active">
-        Pizza Deeg
+    <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl glass-card">
+      <button id="tabPizzaBtn" class="py-2.5 rounded-xl text-sm transition active:scale-[0.98] tab-active">
+        🍕 Pizza Deeg
       </button>
-      <button id="tabSourdoughBtn" class="py-2.5 rounded-xl text-sm text-zinc-400 hover:text-zinc-200 transition">
-        Sourdough Brood
+      <button id="tabSourdoughBtn" class="py-2.5 rounded-xl text-sm text-zinc-400 hover:text-zinc-200 transition active:scale-[0.98]">
+        🍞 Sourdough Brood
       </button>
     </div>
 
     <!-- ==================== TAB 1: PIZZA DEEG ==================== -->
-    <main id="tabPizza" class="space-y-5">
+    <main id="tabPizza" class="space-y-4">
+
+      <!-- Snel overzicht / KPI Dashboard -->
+      <section class="grid grid-cols-3 gap-2.5">
+        <div class="stat-tile rounded-2xl p-3 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Totaalgewicht</div>
+          <div id="kpiTotal" class="text-base font-bold text-zinc-100 mt-0.5">1.000 g</div>
+        </div>
+        <div class="stat-tile rounded-2xl p-3 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Temperatuur</div>
+          <div id="kpiTemp" class="text-base font-bold text-orange-400 mt-0.5">350–400°</div>
+        </div>
+        <div class="stat-tile rounded-2xl p-3 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-zinc-400">Baktijd</div>
+          <div id="kpiTime" class="text-base font-bold text-zinc-100 mt-0.5">2–3 min</div>
+        </div>
+      </section>
 
       <!-- Bakmethode -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-zinc-200">Bakmethode</h2>
-          <span id="ovenBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
+      <section class="glass-card rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+            <span>🔥</span> Bakmethode
+          </h2>
+          <span id="ovenBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
             Kamado · Pizzasteen
           </span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button data-oven="kamado" class="oven-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-sm text-zinc-300 transition">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button data-oven="kamado" class="oven-btn py-2.5 px-3 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-sm text-zinc-300 transition active:scale-95">
             Kamado
           </button>
-          <button data-oven="hetelucht" class="oven-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-sm text-zinc-300 transition">
+          <button data-oven="hetelucht" class="oven-btn py-2.5 px-3 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-sm text-zinc-300 transition active:scale-95">
             Heteluchtoven
           </button>
         </div>
 
         <!-- Kamado accessoires -->
         <div id="kamadoOptions" class="space-y-2 pt-1">
-          <p class="text-xs text-zinc-400">Kamado-ondergrond</p>
+          <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">Kamado-ondergrond</p>
           <div class="grid grid-cols-3 gap-2">
-            <button data-utensil="stone" class="utensil-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            <button data-utensil="stone" class="utensil-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
               Pizzasteen
             </button>
-            <button data-utensil="plancha" class="utensil-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            <button data-utensil="plancha" class="utensil-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
               Plancha (½)
             </button>
-            <button data-utensil="pan" class="utensil-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            <button data-utensil="pan" class="utensil-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
               Gietijzeren pan
             </button>
           </div>
         </div>
 
-        <!-- Baktemperatuur & tijd info -->
-        <div id="bakingInfo" class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-3 text-xs space-y-1 text-zinc-300"></div>
+        <!-- Baktemperatuur & tip box -->
+        <div id="bakingInfo" class="rounded-xl bg-zinc-950/60 border border-white/5 p-3 text-xs space-y-1.5 text-zinc-300"></div>
       </section>
 
       <!-- Fermentatiemethode -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-semibold text-zinc-200">Fermentatie &amp; Bereiding</h2>
+      <section class="glass-card rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+          <span>⏱️</span> Fermentatie &amp; Bereiding
+        </h2>
         <div class="grid grid-cols-3 gap-2">
-          <button data-method="3day" class="method-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
-            3-Daags<br/><span class="text-[10px] text-zinc-500">Stretch &amp; Fold</span>
+          <button data-method="3day" class="method-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
+            3-Daags<br/><span class="text-[10px] text-zinc-400">Stretch &amp; Fold</span>
           </button>
-          <button data-method="sameday" class="method-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
-            Same-Day<br/><span class="text-[10px] text-zinc-500">4–6 uur</span>
+          <button data-method="sameday" class="method-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
+            Same-Day<br/><span class="text-[10px] text-zinc-400">4–6 uur</span>
           </button>
-          <button data-method="poolish" class="method-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
-            Poolish<br/><span class="text-[10px] text-zinc-500">Vito Iacopelli</span>
+          <button data-method="poolish" class="method-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
+            Poolish<br/><span class="text-[10px] text-zinc-400">Vito Iacopelli</span>
           </button>
         </div>
       </section>
 
-      <!-- Aantal & Bolgewicht -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
-        <h2 class="text-sm font-semibold text-zinc-200">Basisinstellingen</h2>
+      <!-- Aantal, Bolgewicht & Percentages -->
+      <section class="glass-card rounded-2xl p-4 space-y-4">
+        <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+          <span>⚖️</span> Basisinstellingen
+        </h2>
         <div class="grid grid-cols-2 gap-3">
           <label class="space-y-1.5">
             <span class="text-xs text-zinc-400">Aantal pizza's</span>
-            <input id="pizzaCount" type="number" min="1" max="20" value="4" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="pizzaCount" type="number" min="1" max="20" value="4" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2.5 text-sm font-semibold text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
           <label class="space-y-1.5">
             <span class="text-xs text-zinc-400">Gewicht per bol (g)</span>
-            <input id="ballWeight" type="number" min="150" max="500" step="10" value="250" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="ballWeight" type="number" min="150" max="500" step="10" value="250" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2.5 text-sm font-semibold text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
         </div>
 
@@ -153,24 +221,24 @@
         <div class="space-y-1.5">
           <span class="text-xs text-zinc-400">Gistsoort</span>
           <div class="grid grid-cols-3 gap-2">
-            <button data-yeast="instant" class="yeast-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            <button data-yeast="instant" class="yeast-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
               Instant Dry
             </button>
-            <button data-yeast="active" class="yeast-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            <button data-yeast="active" class="yeast-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
               Active Dry
             </button>
-            <button data-yeast="fresh" class="yeast-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            <button data-yeast="fresh" class="yeast-btn py-2.5 px-2 rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-xs text-zinc-300 transition active:scale-95">
               Verse gist
             </button>
           </div>
         </div>
 
         <!-- Bakkerspercentages -->
-        <div class="space-y-3 pt-1 border-t border-zinc-800/80">
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="text-zinc-400">Hydratatie (water)</span>
-              <span id="hydrationVal" class="text-zinc-100 font-medium">65%</span>
+        <div class="space-y-3.5 pt-2 border-t border-white/5">
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-zinc-300 font-medium">Hydratatie (water)</span>
+              <span id="hydrationVal" class="px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-300 font-bold">65%</span>
             </div>
             <input id="hydration" type="range" min="55" max="85" step="1" value="65" class="w-full" />
           </div>
@@ -178,39 +246,43 @@
           <div class="grid grid-cols-2 gap-3">
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Zout (%)</span>
-              <input id="saltPct" type="number" min="1" max="4" step="0.1" value="2.5" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+              <input id="saltPct" type="number" min="1" max="4" step="0.1" value="2.5" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Gist (%)</span>
-              <input id="yeastPct" type="number" min="0.05" max="2" step="0.05" value="0.2" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+              <input id="yeastPct" type="number" min="0.05" max="2" step="0.05" value="0.2" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Suiker / honing (%)</span>
-              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Olijfolie (%)</span>
-              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
           </div>
         </div>
       </section>
 
-      <!-- Ingrediëntenlijst (uniforme 1 kleur) -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+      <!-- Ingrediëntenlijst (uniforme 1 kleur: text-zinc-100) -->
+      <section class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-zinc-200">Ingrediënten</h2>
-          <button id="copyPizzaBtn" class="text-xs px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25 transition">
+          <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+            <span>🥣</span> Ingrediënten
+          </h2>
+          <button id="copyPizzaBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25 transition active:scale-95">
             Kopieer recept
           </button>
         </div>
-        <div id="pizzaIngredients" class="space-y-2 text-sm text-zinc-100"></div>
+        <div id="pizzaIngredients" class="space-y-1.5 text-sm text-zinc-100"></div>
       </section>
 
       <!-- Bereidingsstappen checklist -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+      <section class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-zinc-200">Bereidingsstappen</h2>
+          <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+            <span>✅</span> Bereidingsstappen
+          </h2>
           <button id="clearPizzaChecksBtn" class="text-xs text-zinc-400 hover:text-zinc-200 transition">
             Wis vinkjes
           </button>
@@ -220,12 +292,14 @@
     </main>
 
     <!-- ==================== TAB 2: SOURDOUGH BROOD ==================== -->
-    <main id="tabSourdough" class="space-y-5 hidden">
+    <main id="tabSourdough" class="space-y-4 hidden">
 
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+      <section class="glass-card rounded-2xl p-4 space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-semibold text-zinc-200">Same-Day Sourdough</h2>
-          <select id="sdVariation" class="text-xs rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1 text-zinc-200 focus:outline-none focus:border-orange-500">
+          <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+            <span>🍞</span> Same-Day Sourdough
+          </h2>
+          <select id="sdVariation" class="text-xs rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-orange-500">
             <option value="classic">Klassiek (Country Roads)</option>
           </select>
         </div>
@@ -233,45 +307,49 @@
         <div class="grid grid-cols-2 gap-3">
           <label class="space-y-1.5">
             <span class="text-xs text-zinc-400">Aantal broden</span>
-            <input id="sdLoaves" type="number" min="1" max="6" value="1" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="sdLoaves" type="number" min="1" max="6" value="1" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2.5 text-sm font-semibold text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
           <label class="space-y-1.5">
             <span class="text-xs text-zinc-400">Bloem per brood (g)</span>
-            <input id="sdFlourPerLoaf" type="number" min="300" max="1000" step="10" value="500" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="sdFlourPerLoaf" type="number" min="300" max="1000" step="10" value="500" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2.5 text-sm font-semibold text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 pt-1 border-t border-zinc-800/80">
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/5">
           <label class="space-y-1">
             <span class="text-xs text-zinc-400">Water (%)</span>
-            <input id="sdHydration" type="number" min="60" max="85" step="1" value="70" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="sdHydration" type="number" min="60" max="85" step="1" value="70" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-2.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
           <label class="space-y-1">
             <span class="text-xs text-zinc-400">Starter (%)</span>
-            <input id="sdStarter" type="number" min="10" max="30" step="1" value="20" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="sdStarter" type="number" min="10" max="30" step="1" value="20" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-2.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
           <label class="space-y-1">
             <span class="text-xs text-zinc-400">Zout (%)</span>
-            <input id="sdSalt" type="number" min="1" max="3" step="0.1" value="2" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            <input id="sdSalt" type="number" min="1" max="3" step="0.1" value="2" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-2.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
           </label>
         </div>
       </section>
 
       <!-- Sourdough ingrediënten -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+      <section class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-zinc-200">Ingrediënten</h2>
-          <button id="copySdBtn" class="text-xs px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25 transition">
+          <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+            <span>🥣</span> Ingrediënten
+          </h2>
+          <button id="copySdBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25 transition active:scale-95">
             Kopieer recept
           </button>
         </div>
-        <div id="sdIngredients" class="space-y-2 text-sm text-zinc-100"></div>
+        <div id="sdIngredients" class="space-y-1.5 text-sm text-zinc-100"></div>
       </section>
 
       <!-- Sourdough tijdschema checklist -->
-      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+      <section class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-zinc-200">Same-Day Tijdschema</h2>
+          <h2 class="text-sm font-bold text-zinc-100 flex items-center gap-2">
+            <span>🕒</span> Same-Day Tijdschema
+          </h2>
           <button id="clearSdChecksBtn" class="text-xs text-zinc-400 hover:text-zinc-200 transition">
             Wis vinkjes
           </button>
@@ -283,15 +361,15 @@
 
   <!-- Bevestigingsmodal -->
   <div id="confirmModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+    <div class="glass-card border border-white/10 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
       <h3 id="modalTitle" class="text-base font-bold text-zinc-100">Instelling wijzigen?</h3>
       <p id="modalDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
-      <div id="modalPreview" class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs text-zinc-200 space-y-1"></div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
+      <div id="modalPreview" class="rounded-xl bg-zinc-950/70 border border-white/10 p-3 text-xs text-zinc-200 space-y-1"></div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button id="modalCancelBtn" class="py-2.5 rounded-xl border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-300 hover:text-zinc-100 transition">
           Annuleren
         </button>
-        <button id="modalConfirmBtn" class="py-2.5 rounded-xl bg-orange-500 text-xs font-bold text-zinc-950 hover:bg-orange-400 transition">
+        <button id="modalConfirmBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-xs font-bold text-zinc-950 hover:from-orange-400 hover:to-orange-500 transition shadow-lg shadow-orange-950/40">
           Bevestigen
         </button>
       </div>
@@ -299,7 +377,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border border-zinc-700 text-zinc-100 text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border border-orange-500/40 text-zinc-100 text-xs font-medium px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
     Gekopieerd!
   </div>
 
@@ -339,6 +417,7 @@
       'kamado-stone': {
         badge: 'Kamado · Pizzasteen',
         temp: '350–400 °C',
+        tempShort: '350–400°',
         time: '2–3 min',
         preheat: '45 min indirect/met conveggtor + pizzasteen omhoog geplaatst.',
         impact: 'Steen geeft gelijkmatige, droge onderwarmte zonder de bodem te verbranden. Ideaal voor 60–65% hydratatie.',
@@ -347,6 +426,7 @@
       'kamado-plancha': {
         badge: 'Kamado · Plancha (½)',
         temp: '280–330 °C',
+        tempShort: '280–330°',
         time: '3–4 min',
         preheat: '30 min rustig opwarmen; niet te hoog stoken.',
         impact: 'Gietijzer geleidt warmte veel sneller dan steen. Houd iets lagere temperatuur aan om verbranden van de bodem te voorkomen.',
@@ -355,6 +435,7 @@
       'kamado-pan': {
         badge: 'Kamado · Gietijzeren pan',
         temp: '250–290 °C',
+        tempShort: '250–290°',
         time: '8–12 min',
         preheat: 'Indirecte opstelling (plate setter erin); pan licht invetten met olijfolie.',
         impact: 'Deeg hoeft niet op een schep te schuiven, dus hogere hydratatie (70–75%) werkt uitstekend voor een dikke, luchtige panpizza.',
@@ -363,6 +444,7 @@
       'hetelucht': {
         badge: 'Heteluchtoven',
         temp: '240–250 °C (max)',
+        tempShort: '240–250°',
         time: '8–11 min',
         preheat: '30–45 min op hoogste stand (bij voorkeur met bakstaal of steen).',
         impact: 'Langere baktijd vraagt om iets hogere hydratatie en een beetje olie/suiker voor kleuring en om uitdrogen te voorkomen.',
@@ -512,10 +594,15 @@
       const profile = OVEN_PROFILES[profileKey];
       const calc = calcPizza();
 
+      // KPI tiles
+      document.getElementById('kpiTotal').textContent = `${fmt(calc.total)} g`;
+      document.getElementById('kpiTemp').textContent = profile.tempShort;
+      document.getElementById('kpiTime').textContent = profile.time;
+
       document.getElementById('tabPizza').classList.toggle('hidden', state.activeTab !== 'pizza');
       document.getElementById('tabSourdough').classList.toggle('hidden', state.activeTab !== 'sourdough');
-      document.getElementById('tabPizzaBtn').className = `py-2.5 rounded-xl text-sm transition ${state.activeTab === 'pizza' ? 'tab-active' : 'text-zinc-400 hover:text-zinc-200'}`;
-      document.getElementById('tabSourdoughBtn').className = `py-2.5 rounded-xl text-sm transition ${state.activeTab === 'sourdough' ? 'tab-active' : 'text-zinc-400 hover:text-zinc-200'}`;
+      document.getElementById('tabPizzaBtn').className = `py-2.5 rounded-xl text-sm transition active:scale-[0.98] ${state.activeTab === 'pizza' ? 'tab-active' : 'text-zinc-400 hover:text-zinc-200'}`;
+      document.getElementById('tabSourdoughBtn').className = `py-2.5 rounded-xl text-sm transition active:scale-[0.98] ${state.activeTab === 'sourdough' ? 'tab-active' : 'text-zinc-400 hover:text-zinc-200'}`;
 
       document.getElementById('ovenBadge').textContent = profile.badge;
       document.querySelectorAll('.oven-btn').forEach(btn => {
@@ -533,10 +620,8 @@
       });
 
       document.getElementById('bakingInfo').innerHTML = `
-        <div class="flex justify-between"><span class="text-zinc-400">Temperatuur:</span><span>${profile.temp}</span></div>
-        <div class="flex justify-between"><span class="text-zinc-400">Baktijd:</span><span>${profile.time}</span></div>
-        <div class="pt-1 text-zinc-400">${profile.preheat}</div>
-        <div class="text-zinc-400">${profile.impact}</div>
+        <div class="flex items-start gap-2"><span class="text-orange-400">▸</span><span class="text-zinc-300">${profile.preheat}</span></div>
+        <div class="flex items-start gap-2"><span class="text-orange-400">▸</span><span class="text-zinc-400">${profile.impact}</span></div>
       `;
 
       document.getElementById('pizzaCount').value = state.pizzaCount;
@@ -551,27 +636,27 @@
       const ingEl = document.getElementById('pizzaIngredients');
       if (state.method === 'poolish') {
         ingEl.innerHTML = `
-          <div class="text-xs uppercase tracking-wider text-zinc-400 pt-1">Stap 1: Poolish</div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Bloem</span><span>${fmt(calc.pFlour)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water</span><span>${fmt(calc.pWater)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>${yeastLabel()}</span><span>${fmt(calc.yeast)} g</span></div>
-          ${calc.sugar > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Suiker / honing</span><span>${fmt(calc.sugar)} g</span></div>` : ''}
-          <div class="text-xs uppercase tracking-wider text-zinc-400 pt-3">Stap 2: Hoofddeeg</div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Bloem (resterend)</span><span>${fmt(calc.mainFlour)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water (resterend)</span><span>${fmt(calc.mainWater)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Zout</span><span>${fmt(calc.salt)} g</span></div>
-          ${calc.oil > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Olijfolie</span><span>${fmt(calc.oil)} g</span></div>` : ''}
-          <div class="flex justify-between pt-2 font-semibold"><span>Totaalgewicht (${state.pizzaCount} bollen)</span><span>${fmt(calc.total)} g</span></div>
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold pt-1">Stap 1: Poolish</div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Bloem</span><span class="font-medium tabular-nums">${fmt(calc.pFlour)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Water</span><span class="font-medium tabular-nums">${fmt(calc.pWater)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>${yeastLabel()}</span><span class="font-medium tabular-nums">${fmt(calc.yeast)} g</span></div>
+          ${calc.sugar > 0 ? `<div class="flex justify-between py-1.5 border-b border-white/5"><span>Suiker / honing</span><span class="font-medium tabular-nums">${fmt(calc.sugar)} g</span></div>` : ''}
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold pt-3">Stap 2: Hoofddeeg</div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Bloem (resterend)</span><span class="font-medium tabular-nums">${fmt(calc.mainFlour)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Water (resterend)</span><span class="font-medium tabular-nums">${fmt(calc.mainWater)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Zout</span><span class="font-medium tabular-nums">${fmt(calc.salt)} g</span></div>
+          ${calc.oil > 0 ? `<div class="flex justify-between py-1.5 border-b border-white/5"><span>Olijfolie</span><span class="font-medium tabular-nums">${fmt(calc.oil)} g</span></div>` : ''}
+          <div class="flex justify-between pt-2.5 font-bold"><span>Totaalgewicht (${state.pizzaCount} bollen)</span><span class="tabular-nums">${fmt(calc.total)} g</span></div>
         `;
       } else {
         ingEl.innerHTML = `
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Bloem</span><span>${fmt(calc.flour)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water (${state.hydration}%)</span><span>${fmt(calc.water)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Zout (${fmt(state.saltPct)}%)</span><span>${fmt(calc.salt)} g</span></div>
-          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>${yeastLabel()}</span><span>${fmt(calc.yeast)} g</span></div>
-          ${calc.sugar > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Suiker / honing (${fmt(state.sugarPct)}%)</span><span>${fmt(calc.sugar)} g</span></div>` : ''}
-          ${calc.oil > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Olijfolie (${fmt(state.oilPct)}%)</span><span>${fmt(calc.oil)} g</span></div>` : ''}
-          <div class="flex justify-between pt-2 font-semibold"><span>Totaalgewicht (${state.pizzaCount} bollen)</span><span>${fmt(calc.total)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Bloem</span><span class="font-medium tabular-nums">${fmt(calc.flour)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Water (${state.hydration}%)</span><span class="font-medium tabular-nums">${fmt(calc.water)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>Zout (${fmt(state.saltPct)}%)</span><span class="font-medium tabular-nums">${fmt(calc.salt)} g</span></div>
+          <div class="flex justify-between py-1.5 border-b border-white/5"><span>${yeastLabel()}</span><span class="font-medium tabular-nums">${fmt(calc.yeast)} g</span></div>
+          ${calc.sugar > 0 ? `<div class="flex justify-between py-1.5 border-b border-white/5"><span>Suiker / honing (${fmt(state.sugarPct)}%)</span><span class="font-medium tabular-nums">${fmt(calc.sugar)} g</span></div>` : ''}
+          ${calc.oil > 0 ? `<div class="flex justify-between py-1.5 border-b border-white/5"><span>Olijfolie (${fmt(state.oilPct)}%)</span><span class="font-medium tabular-nums">${fmt(calc.oil)} g</span></div>` : ''}
+          <div class="flex justify-between pt-2.5 font-bold"><span>Totaalgewicht (${state.pizzaCount} bollen)</span><span class="tabular-nums">${fmt(calc.total)} g</span></div>
         `;
       }
 
@@ -581,9 +666,9 @@
         const key = `${state.method}_${idx}`;
         const checked = !!state.pizzaChecks[key];
         return `
-          <li class="flex items-start gap-2.5">
-            <input type="checkbox" data-pcheck="${key}" ${checked ? 'checked' : ''} class="mt-0.5 accent-orange-500 rounded" />
-            <span class="${checked ? 'line-through text-zinc-500' : 'text-zinc-300'}">${txt}</span>
+          <li class="flex items-start gap-3 p-2 rounded-xl bg-zinc-950/40 border border-white/5 transition ${checked ? 'opacity-60' : ''}">
+            <input type="checkbox" data-pcheck="${key}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-orange-500 rounded shrink-0" />
+            <span class="${checked ? 'line-through text-zinc-500' : 'text-zinc-200'} leading-relaxed">${txt}</span>
           </li>
         `;
       }).join('');
@@ -607,11 +692,11 @@
 
       const c = calcSourdough();
       document.getElementById('sdIngredients').innerHTML = `
-        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Broodbloem</span><span>${fmt(c.flour)} g</span></div>
-        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water (${state.sdHydration}%)</span><span>${fmt(c.water)} g</span></div>
-        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Actieve starter (${state.sdStarter}%)</span><span>${fmt(c.starter)} g</span></div>
-        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Zout (${fmt(state.sdSalt)}%)</span><span>${fmt(c.salt)} g</span></div>
-        <div class="flex justify-between pt-2 font-semibold"><span>Totaalgewicht (${state.sdLoaves} ${state.sdLoaves === 1 ? 'brood' : 'broden'})</span><span>${fmt(c.total)} g</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span>Broodbloem</span><span class="font-medium tabular-nums">${fmt(c.flour)} g</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span>Water (${state.sdHydration}%)</span><span class="font-medium tabular-nums">${fmt(c.water)} g</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span>Actieve starter (${state.sdStarter}%)</span><span class="font-medium tabular-nums">${fmt(c.starter)} g</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span>Zout (${fmt(state.sdSalt)}%)</span><span class="font-medium tabular-nums">${fmt(c.salt)} g</span></div>
+        <div class="flex justify-between pt-2.5 font-bold"><span>Totaalgewicht (${state.sdLoaves} ${state.sdLoaves === 1 ? 'brood' : 'broden'})</span><span class="tabular-nums">${fmt(c.total)} g</span></div>
       `;
 
       const steps = [
@@ -629,9 +714,9 @@
         const key = `sd_${idx}`;
         const checked = !!state.sdChecks[key];
         return `
-          <li class="flex items-start gap-2.5">
-            <input type="checkbox" data-sdcheck="${key}" ${checked ? 'checked' : ''} class="mt-0.5 accent-orange-500 rounded" />
-            <span class="${checked ? 'line-through text-zinc-500' : 'text-zinc-300'}">${txt}</span>
+          <li class="flex items-start gap-3 p-2 rounded-xl bg-zinc-950/40 border border-white/5 transition ${checked ? 'opacity-60' : ''}">
+            <input type="checkbox" data-sdcheck="${key}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-orange-500 rounded shrink-0" />
+            <span class="${checked ? 'line-through text-zinc-500' : 'text-zinc-200'} leading-relaxed">${txt}</span>
           </li>
         `;
       }).join('');
