@@ -254,11 +254,11 @@
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Suiker / honing (%)</span>
-              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
+              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="1" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Olijfolie (%)</span>
-              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
+              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="2" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
           </div>
         </div>
@@ -388,7 +388,7 @@
       });
     }
 
-    const STORAGE_KEY = 'pizza_sourdough_calc_v3';
+    const STORAGE_KEY = 'pizza_sourdough_calc_v4';
 
     const DEFAULT_STATE = {
       activeTab: 'pizza',
@@ -401,8 +401,8 @@
       hydration: 65,
       saltPct: 2.5,
       yeastPct: 0.2,
-      sugarPct: 0,
-      oilPct: 0,
+      sugarPct: 1,
+      oilPct: 2,
       pizzaChecks: {},
       sdVariation: 'classic',
       sdLoaves: 1,
@@ -421,7 +421,7 @@
         time: '2–3 min',
         preheat: '45 min indirect/met conveggtor + pizzasteen omhoog geplaatst.',
         impact: 'Steen geeft gelijkmatige, droge onderwarmte zonder de bodem te verbranden. Ideaal voor 60–65% hydratatie.',
-        preset: { hydration: 65, saltPct: 2.5, sugarPct: 0, oilPct: 0 }
+        preset: { hydration: 65, saltPct: 2.5, sugarPct: 1, oilPct: 2 }
       },
       'kamado-plancha': {
         badge: 'Kamado · Plancha (½)',
@@ -453,7 +453,7 @@
     };
 
     const METHOD_PRESETS = {
-      '3day': { label: '3-Daagse Fermentatie', yeastPct: 0.2, hydration: 65, saltPct: 2.5, sugarPct: 0, oilPct: 0 },
+      '3day': { label: '3-Daagse Fermentatie', yeastPct: 0.2, hydration: 65, saltPct: 2.5, sugarPct: 1, oilPct: 2 },
       'sameday': { label: 'Same-Day Dough', yeastPct: 0.8, hydration: 62, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 },
       'poolish': { label: 'Poolish (Vito Iacopelli)', yeastPct: 0.35, hydration: 70, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 }
     };
@@ -594,7 +594,6 @@
       const profile = OVEN_PROFILES[profileKey];
       const calc = calcPizza();
 
-      // KPI tiles
       document.getElementById('kpiTotal').textContent = `${fmt(calc.total)} g`;
       document.getElementById('kpiTemp').textContent = profile.tempShort;
       document.getElementById('kpiTime').textContent = profile.time;
@@ -734,7 +733,7 @@
       openConfirmModal(
         'Alles resetten?',
         'Alle waarden worden teruggezet naar standaard (Kamado + Pizzasteen, 65% hydratatie, Instant Dry, 3-daags).',
-        ['Kamado + Pizzasteen', 'Instant Dry gist', '65% hydratatie'],
+        ['Kamado + Pizzasteen', 'Instant Dry gist', '65% hydratatie', '1% suiker · 2% olijfolie'],
         () => {
           state = structuredClone(DEFAULT_STATE);
           saveState();
