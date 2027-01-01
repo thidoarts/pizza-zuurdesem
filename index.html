@@ -89,4 +89,714 @@
           <button data-oven="kamado" class="oven-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-sm text-zinc-300 transition">
             Kamado
           </button>
-          <button data-oven="hetelucht" class="oven-btn py-2.5 px-3 rounded-xl border border
+          <button data-oven="hetelucht" class="oven-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-sm text-zinc-300 transition">
+            Heteluchtoven
+          </button>
+        </div>
+
+        <!-- Kamado accessoires -->
+        <div id="kamadoOptions" class="space-y-2 pt-1">
+          <p class="text-xs text-zinc-400">Kamado-ondergrond</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-utensil="stone" class="utensil-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+              Pizzasteen
+            </button>
+            <button data-utensil="plancha" class="utensil-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+              Plancha (½)
+            </button>
+            <button data-utensil="pan" class="utensil-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+              Gietijzeren pan
+            </button>
+          </div>
+        </div>
+
+        <!-- Baktemperatuur & tijd info -->
+        <div id="bakingInfo" class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-3 text-xs space-y-1 text-zinc-300"></div>
+      </section>
+
+      <!-- Fermentatiemethode -->
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-semibold text-zinc-200">Fermentatie &amp; Bereiding</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-method="3day" class="method-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            3-Daags<br/><span class="text-[10px] text-zinc-500">Stretch &amp; Fold</span>
+          </button>
+          <button data-method="sameday" class="method-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            Same-Day<br/><span class="text-[10px] text-zinc-500">4–6 uur</span>
+          </button>
+          <button data-method="poolish" class="method-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+            Poolish<br/><span class="text-[10px] text-zinc-500">Vito Iacopelli</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Aantal & Bolgewicht -->
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+        <h2 class="text-sm font-semibold text-zinc-200">Basisinstellingen</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1.5">
+            <span class="text-xs text-zinc-400">Aantal pizza's</span>
+            <input id="pizzaCount" type="number" min="1" max="20" value="4" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="text-xs text-zinc-400">Gewicht per bol (g)</span>
+            <input id="ballWeight" type="number" min="150" max="500" step="10" value="250" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+        </div>
+
+        <!-- Gistsoort (Instant Dry als eerste & standaard) -->
+        <div class="space-y-1.5">
+          <span class="text-xs text-zinc-400">Gistsoort</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-yeast="instant" class="yeast-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+              Instant Dry
+            </button>
+            <button data-yeast="active" class="yeast-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+              Active Dry
+            </button>
+            <button data-yeast="fresh" class="yeast-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 transition">
+              Verse gist
+            </button>
+          </div>
+        </div>
+
+        <!-- Bakkerspercentages -->
+        <div class="space-y-3 pt-1 border-t border-zinc-800/80">
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-zinc-400">Hydratatie (water)</span>
+              <span id="hydrationVal" class="text-zinc-100 font-medium">65%</span>
+            </div>
+            <input id="hydration" type="range" min="55" max="85" step="1" value="65" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="space-y-1">
+              <span class="text-xs text-zinc-400">Zout (%)</span>
+              <input id="saltPct" type="number" min="1" max="4" step="0.1" value="2.5" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-xs text-zinc-400">Gist (%)</span>
+              <input id="yeastPct" type="number" min="0.05" max="2" step="0.05" value="0.2" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-xs text-zinc-400">Suiker / honing (%)</span>
+              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-xs text-zinc-400">Olijfolie (%)</span>
+              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ingrediëntenlijst (uniforme 1 kleur) -->
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-zinc-200">Ingrediënten</h2>
+          <button id="copyPizzaBtn" class="text-xs px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25 transition">
+            Kopieer recept
+          </button>
+        </div>
+        <div id="pizzaIngredients" class="space-y-2 text-sm text-zinc-100"></div>
+      </section>
+
+      <!-- Bereidingsstappen checklist -->
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-zinc-200">Bereidingsstappen</h2>
+          <button id="clearPizzaChecksBtn" class="text-xs text-zinc-400 hover:text-zinc-200 transition">
+            Wis vinkjes
+          </button>
+        </div>
+        <ul id="pizzaSteps" class="space-y-2.5 text-xs text-zinc-300"></ul>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: SOURDOUGH BROOD ==================== -->
+    <main id="tabSourdough" class="space-y-5 hidden">
+
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-zinc-200">Same-Day Sourdough</h2>
+          <select id="sdVariation" class="text-xs rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1 text-zinc-200 focus:outline-none focus:border-orange-500">
+            <option value="classic">Klassiek (Country Roads)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1.5">
+            <span class="text-xs text-zinc-400">Aantal broden</span>
+            <input id="sdLoaves" type="number" min="1" max="6" value="1" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="text-xs text-zinc-400">Bloem per brood (g)</span>
+            <input id="sdFlourPerLoaf" type="number" min="300" max="1000" step="10" value="500" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1 border-t border-zinc-800/80">
+          <label class="space-y-1">
+            <span class="text-xs text-zinc-400">Water (%)</span>
+            <input id="sdHydration" type="number" min="60" max="85" step="1" value="70" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-xs text-zinc-400">Starter (%)</span>
+            <input id="sdStarter" type="number" min="10" max="30" step="1" value="20" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-xs text-zinc-400">Zout (%)</span>
+            <input id="sdSalt" type="number" min="1" max="3" step="0.1" value="2" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 focus:outline-none focus:border-orange-500" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Sourdough ingrediënten -->
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-zinc-200">Ingrediënten</h2>
+          <button id="copySdBtn" class="text-xs px-3 py-1.5 rounded-lg bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25 transition">
+            Kopieer recept
+          </button>
+        </div>
+        <div id="sdIngredients" class="space-y-2 text-sm text-zinc-100"></div>
+      </section>
+
+      <!-- Sourdough tijdschema checklist -->
+      <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-zinc-200">Same-Day Tijdschema</h2>
+          <button id="clearSdChecksBtn" class="text-xs text-zinc-400 hover:text-zinc-200 transition">
+            Wis vinkjes
+          </button>
+        </div>
+        <ul id="sdSteps" class="space-y-2.5 text-xs text-zinc-300"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bevestigingsmodal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <h3 id="modalTitle" class="text-base font-bold text-zinc-100">Instelling wijzigen?</h3>
+      <p id="modalDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
+      <div id="modalPreview" class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs text-zinc-200 space-y-1"></div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="modalCancelBtn" class="py-2.5 rounded-xl border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-300 hover:text-zinc-100 transition">
+          Annuleren
+        </button>
+        <button id="modalConfirmBtn" class="py-2.5 rounded-xl bg-orange-500 text-xs font-bold text-zinc-950 hover:bg-orange-400 transition">
+          Bevestigen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border border-zinc-700 text-zinc-100 text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Gekopieerd!
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pizza_sourdough_calc_v3';
+
+    const DEFAULT_STATE = {
+      activeTab: 'pizza',
+      ovenMode: 'kamado',
+      kamadoUtensil: 'stone',
+      method: '3day',
+      yeastType: 'instant',
+      pizzaCount: 4,
+      ballWeight: 250,
+      hydration: 65,
+      saltPct: 2.5,
+      yeastPct: 0.2,
+      sugarPct: 0,
+      oilPct: 0,
+      pizzaChecks: {},
+      sdVariation: 'classic',
+      sdLoaves: 1,
+      sdFlourPerLoaf: 500,
+      sdHydration: 70,
+      sdStarter: 20,
+      sdSalt: 2,
+      sdChecks: {}
+    };
+
+    const OVEN_PROFILES = {
+      'kamado-stone': {
+        badge: 'Kamado · Pizzasteen',
+        temp: '350–400 °C',
+        time: '2–3 min',
+        preheat: '45 min indirect/met conveggtor + pizzasteen omhoog geplaatst.',
+        impact: 'Steen geeft gelijkmatige, droge onderwarmte zonder de bodem te verbranden. Ideaal voor 60–65% hydratatie.',
+        preset: { hydration: 65, saltPct: 2.5, sugarPct: 0, oilPct: 0 }
+      },
+      'kamado-plancha': {
+        badge: 'Kamado · Plancha (½)',
+        temp: '280–330 °C',
+        time: '3–4 min',
+        preheat: '30 min rustig opwarmen; niet te hoog stoken.',
+        impact: 'Gietijzer geleidt warmte veel sneller dan steen. Houd iets lagere temperatuur aan om verbranden van de bodem te voorkomen.',
+        preset: { hydration: 62, saltPct: 2.5, sugarPct: 0, oilPct: 1 }
+      },
+      'kamado-pan': {
+        badge: 'Kamado · Gietijzeren pan',
+        temp: '250–290 °C',
+        time: '8–12 min',
+        preheat: 'Indirecte opstelling (plate setter erin); pan licht invetten met olijfolie.',
+        impact: 'Deeg hoeft niet op een schep te schuiven, dus hogere hydratatie (70–75%) werkt uitstekend voor een dikke, luchtige panpizza.',
+        preset: { hydration: 72, saltPct: 2.5, sugarPct: 0.5, oilPct: 2 }
+      },
+      'hetelucht': {
+        badge: 'Heteluchtoven',
+        temp: '240–250 °C (max)',
+        time: '8–11 min',
+        preheat: '30–45 min op hoogste stand (bij voorkeur met bakstaal of steen).',
+        impact: 'Langere baktijd vraagt om iets hogere hydratatie en een beetje olie/suiker voor kleuring en om uitdrogen te voorkomen.',
+        preset: { hydration: 70, saltPct: 2.5, sugarPct: 1, oilPct: 2 }
+      }
+    };
+
+    const METHOD_PRESETS = {
+      '3day': { label: '3-Daagse Fermentatie', yeastPct: 0.2, hydration: 65, saltPct: 2.5, sugarPct: 0, oilPct: 0 },
+      'sameday': { label: 'Same-Day Dough', yeastPct: 0.8, hydration: 62, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 },
+      'poolish': { label: 'Poolish (Vito Iacopelli)', yeastPct: 0.35, hydration: 70, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 }
+    };
+
+    let state = loadState();
+    let pendingAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmt(num) {
+      return Number(num).toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+    }
+
+    function roundPractical(amount, type) {
+      if (amount <= 0) return 0;
+      if (type === 'bulk') {
+        return amount >= 100 ? Math.round(amount / 10) * 10 : Math.round(amount / 5) * 5;
+      }
+      if (type === 'yeast') {
+        if (amount >= 1) return Math.round(amount);
+        if (amount >= 0.7) return Math.round(amount * 2) / 2;
+        return Math.max(0.1, Math.round(amount * 10) / 10);
+      }
+      return amount >= 5 ? Math.round(amount) : Math.round(amount * 2) / 2;
+    }
+
+    function yeastMultiplier() {
+      if (state.yeastType === 'active') return 1.25;
+      if (state.yeastType === 'fresh') return 3.0;
+      return 1.0;
+    }
+
+    function yeastLabel() {
+      if (state.yeastType === 'active') return 'Active dry gist';
+      if (state.yeastType === 'fresh') return 'Verse gist';
+      return 'Instant dry gist';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 1800);
+    }
+
+    function openConfirmModal(title, desc, previewLines, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalPreview').innerHTML = previewLines.map(l => `<div>• ${l}</div>`).join('');
+      pendingAction = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingAction = null;
+    }
+
+    function getOvenProfileKey() {
+      return state.ovenMode === 'kamado' ? `kamado-${state.kamadoUtensil}` : 'hetelucht';
+    }
+
+    function calcPizza() {
+      const totalTarget = state.pizzaCount * state.ballWeight;
+      const factor = 1 + (state.hydration + state.saltPct + state.yeastPct + state.sugarPct + state.oilPct) / 100;
+      const rawFlour = totalTarget / factor;
+
+      const flour = roundPractical(rawFlour, 'bulk');
+      const water = roundPractical(rawFlour * (state.hydration / 100), 'bulk');
+      const salt = roundPractical(rawFlour * (state.saltPct / 100), 'small');
+      const yeast = roundPractical(rawFlour * (state.yeastPct / 100) * yeastMultiplier(), 'yeast');
+      const sugar = roundPractical(rawFlour * (state.sugarPct / 100), 'small');
+      const oil = roundPractical(rawFlour * (state.oilPct / 100), 'small');
+      const total = flour + water + salt + yeast + sugar + oil;
+
+      const pFlour = roundPractical(flour * 0.3, 'bulk');
+      const pWater = pFlour;
+      const mainFlour = Math.max(0, flour - pFlour);
+      const mainWater = Math.max(0, water - pWater);
+
+      return { flour, water, salt, yeast, sugar, oil, total, pFlour, pWater, mainFlour, mainWater };
+    }
+
+    function getPizzaSteps(calc, profile) {
+      if (state.method === 'poolish') {
+        return [
+          `Dag 1 – Poolish maken: meng ${fmt(calc.pWater)} g water, ${fmt(calc.yeast)} g ${yeastLabel()}${calc.sugar ? `, ${fmt(calc.sugar)} g suiker/honing` : ''} en ${fmt(calc.pFlour)} g bloem tot een glad papje.`,
+          `Laat de poolish 1 uur afgedekt op kamertemperatuur staan en zet daarna 16–24 uur in de koelkast (4–6 °C).`,
+          `Dag 2 – Hoofddeeg: los de poolish op in ${fmt(calc.mainWater)} g water. Voeg ${fmt(calc.mainFlour)} g bloem toe en meng.`,
+          `Voeg ${fmt(calc.salt)} g zout${calc.oil ? ` en ${fmt(calc.oil)} g olijfolie` : ''} toe en kneed tot een soepel deeg. Laat 15 min rusten.`,
+          `Bol op tot één grote bal, laat 1 uur rusten en verdeel in ${state.pizzaCount} bollen van ca. ${fmt(Math.round(calc.total / state.pizzaCount))} g.`,
+          `Zet de bollen in de rijsbakjes 2–4 uur op kamertemperatuur (of koud tot gebruik).`,
+          `Verwarm ${profile.badge} voor op ${profile.temp} (${profile.preheat}).`,
+          `Vorm de pizza's, beleg en bak in ${profile.time}.`
+        ];
+      }
+      if (state.method === 'sameday') {
+        return [
+          `Meng ${fmt(calc.flour)} g bloem met ${fmt(calc.yeast)} g ${yeastLabel()}${calc.sugar ? ` en ${fmt(calc.sugar)} g suiker` : ''}.`,
+          `Voeg ${fmt(calc.water)} g lauwwarm water toe en meng grof door elkaar. Laat 15 min rusten.`,
+          `Voeg ${fmt(calc.salt)} g zout${calc.oil ? ` en ${fmt(calc.oil)} g olijfolie` : ''} toe en kneed 8–10 min tot een glad deeg.`,
+          `Laat 2 uur afgedekt rijzen op kamertemperatuur (doe na 30 min eenmalig 4x stretch & fold).`,
+          `Verdeel in ${state.pizzaCount} bollen en laat nog 2–3 uur rijzen in de rijsbakjes tot verdubbeld.`,
+          `Verwarm ${profile.badge} voor op ${profile.temp} (${profile.preheat}).`,
+          `Vorm de bodems, beleg en bak in ${profile.time}.`
+        ];
+      }
+      return [
+        `Dag 1 – Meng ${fmt(calc.flour)} g bloem, ${fmt(calc.yeast)} g ${yeastLabel()}${calc.sugar ? `, ${fmt(calc.sugar)} g suiker` : ''} en ${fmt(calc.water)} g water. Laat 20 min rusten.`,
+        `Voeg ${fmt(calc.salt)} g zout${calc.oil ? ` en ${fmt(calc.oil)} g olijfolie` : ''} toe en meng goed door.`,
+        `Doe 3 rondes Stretch & Fold met telkens 20–30 min rust ertussen.`,
+        `Zet het deeg afgedekt 24–48 uur in de koelkast (koude bulkfermentatie).`,
+        `Dag 3 – Haal uit de koelkast, verdeel in ${state.pizzaCount} strakke bollen en doe ze in je ronde rijsbakjes.`,
+        `Laat de bollen 3–5 uur op kamertemperatuur op spanning komen.`,
+        `Verwarm ${profile.badge} voor op ${profile.temp} (${profile.preheat}).`,
+        `Vorm de pizza's, beleg en bak in ${profile.time}.`
+      ];
+    }
+
+    function renderPizza() {
+      const profileKey = getOvenProfileKey();
+      const profile = OVEN_PROFILES[profileKey];
+      const calc = calcPizza();
+
+      document.getElementById('tabPizza').classList.toggle('hidden', state.activeTab !== 'pizza');
+      document.getElementById('tabSourdough').classList.toggle('hidden', state.activeTab !== 'sourdough');
+      document.getElementById('tabPizzaBtn').className = `py-2.5 rounded-xl text-sm transition ${state.activeTab === 'pizza' ? 'tab-active' : 'text-zinc-400 hover:text-zinc-200'}`;
+      document.getElementById('tabSourdoughBtn').className = `py-2.5 rounded-xl text-sm transition ${state.activeTab === 'sourdough' ? 'tab-active' : 'text-zinc-400 hover:text-zinc-200'}`;
+
+      document.getElementById('ovenBadge').textContent = profile.badge;
+      document.querySelectorAll('.oven-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.oven === state.ovenMode);
+      });
+      document.getElementById('kamadoOptions').classList.toggle('hidden', state.ovenMode !== 'kamado');
+      document.querySelectorAll('.utensil-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.utensil === state.kamadoUtensil);
+      });
+      document.querySelectorAll('.method-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.method === state.method);
+      });
+      document.querySelectorAll('.yeast-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.yeast === state.yeastType);
+      });
+
+      document.getElementById('bakingInfo').innerHTML = `
+        <div class="flex justify-between"><span class="text-zinc-400">Temperatuur:</span><span>${profile.temp}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Baktijd:</span><span>${profile.time}</span></div>
+        <div class="pt-1 text-zinc-400">${profile.preheat}</div>
+        <div class="text-zinc-400">${profile.impact}</div>
+      `;
+
+      document.getElementById('pizzaCount').value = state.pizzaCount;
+      document.getElementById('ballWeight').value = state.ballWeight;
+      document.getElementById('hydration').value = state.hydration;
+      document.getElementById('hydrationVal').textContent = `${state.hydration}%`;
+      document.getElementById('saltPct').value = state.saltPct;
+      document.getElementById('yeastPct').value = state.yeastPct;
+      document.getElementById('sugarPct').value = state.sugarPct;
+      document.getElementById('oilPct').value = state.oilPct;
+
+      const ingEl = document.getElementById('pizzaIngredients');
+      if (state.method === 'poolish') {
+        ingEl.innerHTML = `
+          <div class="text-xs uppercase tracking-wider text-zinc-400 pt-1">Stap 1: Poolish</div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Bloem</span><span>${fmt(calc.pFlour)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water</span><span>${fmt(calc.pWater)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>${yeastLabel()}</span><span>${fmt(calc.yeast)} g</span></div>
+          ${calc.sugar > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Suiker / honing</span><span>${fmt(calc.sugar)} g</span></div>` : ''}
+          <div class="text-xs uppercase tracking-wider text-zinc-400 pt-3">Stap 2: Hoofddeeg</div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Bloem (resterend)</span><span>${fmt(calc.mainFlour)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water (resterend)</span><span>${fmt(calc.mainWater)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Zout</span><span>${fmt(calc.salt)} g</span></div>
+          ${calc.oil > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Olijfolie</span><span>${fmt(calc.oil)} g</span></div>` : ''}
+          <div class="flex justify-between pt-2 font-semibold"><span>Totaalgewicht (${state.pizzaCount} bollen)</span><span>${fmt(calc.total)} g</span></div>
+        `;
+      } else {
+        ingEl.innerHTML = `
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Bloem</span><span>${fmt(calc.flour)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water (${state.hydration}%)</span><span>${fmt(calc.water)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Zout (${fmt(state.saltPct)}%)</span><span>${fmt(calc.salt)} g</span></div>
+          <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>${yeastLabel()}</span><span>${fmt(calc.yeast)} g</span></div>
+          ${calc.sugar > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Suiker / honing (${fmt(state.sugarPct)}%)</span><span>${fmt(calc.sugar)} g</span></div>` : ''}
+          ${calc.oil > 0 ? `<div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Olijfolie (${fmt(state.oilPct)}%)</span><span>${fmt(calc.oil)} g</span></div>` : ''}
+          <div class="flex justify-between pt-2 font-semibold"><span>Totaalgewicht (${state.pizzaCount} bollen)</span><span>${fmt(calc.total)} g</span></div>
+        `;
+      }
+
+      const steps = getPizzaSteps(calc, profile);
+      const stepsEl = document.getElementById('pizzaSteps');
+      stepsEl.innerHTML = steps.map((txt, idx) => {
+        const key = `${state.method}_${idx}`;
+        const checked = !!state.pizzaChecks[key];
+        return `
+          <li class="flex items-start gap-2.5">
+            <input type="checkbox" data-pcheck="${key}" ${checked ? 'checked' : ''} class="mt-0.5 accent-orange-500 rounded" />
+            <span class="${checked ? 'line-through text-zinc-500' : 'text-zinc-300'}">${txt}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function calcSourdough() {
+      const flour = roundPractical(state.sdLoaves * state.sdFlourPerLoaf, 'bulk');
+      const water = roundPractical(flour * (state.sdHydration / 100), 'bulk');
+      const starter = roundPractical(flour * (state.sdStarter / 100), 'bulk');
+      const salt = roundPractical(flour * (state.sdSalt / 100), 'small');
+      const total = flour + water + starter + salt;
+      return { flour, water, starter, salt, total };
+    }
+
+    function renderSourdough() {
+      document.getElementById('sdLoaves').value = state.sdLoaves;
+      document.getElementById('sdFlourPerLoaf').value = state.sdFlourPerLoaf;
+      document.getElementById('sdHydration').value = state.sdHydration;
+      document.getElementById('sdStarter').value = state.sdStarter;
+      document.getElementById('sdSalt').value = state.sdSalt;
+
+      const c = calcSourdough();
+      document.getElementById('sdIngredients').innerHTML = `
+        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Broodbloem</span><span>${fmt(c.flour)} g</span></div>
+        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Water (${state.sdHydration}%)</span><span>${fmt(c.water)} g</span></div>
+        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Actieve starter (${state.sdStarter}%)</span><span>${fmt(c.starter)} g</span></div>
+        <div class="flex justify-between py-1 border-b border-zinc-800/70"><span>Zout (${fmt(state.sdSalt)}%)</span><span>${fmt(c.salt)} g</span></div>
+        <div class="flex justify-between pt-2 font-semibold"><span>Totaalgewicht (${state.sdLoaves} ${state.sdLoaves === 1 ? 'brood' : 'broden'})</span><span>${fmt(c.total)} g</span></div>
+      `;
+
+      const steps = [
+        `07:00 – Voed je starter (1:2:2 of 1:1:1) op een warme plek zodat hij actief is rond 11:00.`,
+        `11:00 – Meng ${fmt(c.starter)} g actieve starter en ${fmt(c.water)} g lauwwarm water. Voeg ${fmt(c.flour)} g bloem en ${fmt(c.salt)} g zout toe en kneed tot er geen droge bloem meer is.`,
+        `11:30 – 1e ronde Stretch & Fold (4 kanten optrekken en overvouwen).`,
+        `12:00 – 2e ronde Stretch & Fold.`,
+        `12:30 – 3e ronde Stretch & Fold (of Coil Fold).`,
+        `13:00 – 16:30 – Bulkfermentatie op warme plek (24–26 °C) tot ca. 50–75% in volume toegenomen en luchtig.`,
+        `16:30 – Vorm ${state.sdLoaves === 1 ? 'de boule/batard' : `${state.sdLoaves} broden`}, leg in een bebloemd rijsmandje en laat 1,5–2 uur narijzen op kamertemperatuur.`,
+        `18:30 – Verwarm Dutch oven / pan voor op 240 °C, snijd het deeg in en bak 20 min met deksel en 20–25 min zonder deksel op 220 °C.`
+      ];
+
+      document.getElementById('sdSteps').innerHTML = steps.map((txt, idx) => {
+        const key = `sd_${idx}`;
+        const checked = !!state.sdChecks[key];
+        return `
+          <li class="flex items-start gap-2.5">
+            <input type="checkbox" data-sdcheck="${key}" ${checked ? 'checked' : ''} class="mt-0.5 accent-orange-500 rounded" />
+            <span class="${checked ? 'line-through text-zinc-500' : 'text-zinc-300'}">${txt}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderPizza();
+      renderSourdough();
+    }
+
+    document.getElementById('tabPizzaBtn').addEventListener('click', () => { state.activeTab = 'pizza'; saveState(); renderAll(); });
+    document.getElementById('tabSourdoughBtn').addEventListener('click', () => { state.activeTab = 'sourdough'; saveState(); renderAll(); });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      openConfirmModal(
+        'Alles resetten?',
+        'Alle waarden worden teruggezet naar standaard (Kamado + Pizzasteen, 65% hydratatie, Instant Dry, 3-daags).',
+        ['Kamado + Pizzasteen', 'Instant Dry gist', '65% hydratatie'],
+        () => {
+          state = structuredClone(DEFAULT_STATE);
+          saveState();
+          renderAll();
+        }
+      );
+    });
+
+    document.querySelectorAll('.oven-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextOven = btn.dataset.oven;
+        if (nextOven === state.ovenMode) return;
+        const pKey = nextOven === 'kamado' ? `kamado-${state.kamadoUtensil}` : 'hetelucht';
+        const p = OVEN_PROFILES[pKey];
+        openConfirmModal(
+          `Wisselen naar ${p.badge}?`,
+          'Wil je ook de aanbevolen bakkerspercentages voor deze bakmethode overnemen?',
+          [`Hydratatie: ${p.preset.hydration}%`, `Zout: ${fmt(p.preset.saltPct)}%`, `Suiker: ${fmt(p.preset.sugarPct)}%`, `Olijfolie: ${fmt(p.preset.oilPct)}%`],
+          () => {
+            state.ovenMode = nextOven;
+            Object.assign(state, p.preset);
+            saveState();
+            renderAll();
+          }
+        );
+      });
+    });
+
+    document.querySelectorAll('.utensil-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextUtensil = btn.dataset.utensil;
+        if (nextUtensil === state.kamadoUtensil) return;
+        const p = OVEN_PROFILES[`kamado-${nextUtensil}`];
+        openConfirmModal(
+          `Wisselen naar ${p.badge}?`,
+          'Wil je de instellingen aanpassen aan deze Kamado-ondergrond?',
+          [`Hydratatie: ${p.preset.hydration}%`, `Zout: ${fmt(p.preset.saltPct)}%`, `Suiker: ${fmt(p.preset.sugarPct)}%`, `Olijfolie: ${fmt(p.preset.oilPct)}%`],
+          () => {
+            state.kamadoUtensil = nextUtensil;
+            Object.assign(state, p.preset);
+            saveState();
+            renderAll();
+          }
+        );
+      });
+    });
+
+    document.querySelectorAll('.method-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextMethod = btn.dataset.method;
+        if (nextMethod === state.method) return;
+        const m = METHOD_PRESETS[nextMethod];
+        openConfirmModal(
+          `Wisselen naar ${m.label}?`,
+          'De bijbehorende bakkerspercentages en bereidingsstappen worden bijgewerkt.',
+          [`Gist: ${fmt(m.yeastPct)}%`, `Hydratatie: ${m.hydration}%`, `Zout: ${fmt(m.saltPct)}%`, `Suiker: ${fmt(m.sugarPct)}%`, `Olijfolie: ${fmt(m.oilPct)}%`],
+          () => {
+            state.method = nextMethod;
+            state.yeastPct = m.yeastPct;
+            state.hydration = m.hydration;
+            state.saltPct = m.saltPct;
+            state.sugarPct = m.sugarPct;
+            state.oilPct = m.oilPct;
+            saveState();
+            renderAll();
+          }
+        );
+      });
+    });
+
+    document.querySelectorAll('.yeast-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.yeastType = btn.dataset.yeast;
+        saveState();
+        renderPizza();
+      });
+    });
+
+    ['pizzaCount', 'ballWeight', 'hydration', 'saltPct', 'yeastPct', 'sugarPct', 'oilPct'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        state[id] = parseFloat(e.target.value) || 0;
+        saveState();
+        renderPizza();
+      });
+    });
+
+    ['sdLoaves', 'sdFlourPerLoaf', 'sdHydration', 'sdStarter', 'sdSalt'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        state[id] = parseFloat(e.target.value) || 0;
+        saveState();
+        renderSourdough();
+      });
+    });
+
+    document.getElementById('pizzaSteps').addEventListener('change', e => {
+      if (e.target.dataset.pcheck) {
+        state.pizzaChecks[e.target.dataset.pcheck] = e.target.checked;
+        saveState();
+        renderPizza();
+      }
+    });
+
+    document.getElementById('sdSteps').addEventListener('change', e => {
+      if (e.target.dataset.sdcheck) {
+        state.sdChecks[e.target.dataset.sdcheck] = e.target.checked;
+        saveState();
+        renderSourdough();
+      }
+    });
+
+    document.getElementById('clearPizzaChecksBtn').addEventListener('click', () => {
+      state.pizzaChecks = {};
+      saveState();
+      renderPizza();
+    });
+
+    document.getElementById('clearSdChecksBtn').addEventListener('click', () => {
+      state.sdChecks = {};
+      saveState();
+      renderSourdough();
+    });
+
+    document.getElementById('copyPizzaBtn').addEventListener('click', () => {
+      const c = calcPizza();
+      const profile = OVEN_PROFILES[getOvenProfileKey()];
+      const text = [
+        `Pizza Deeg (${state.pizzaCount}x ${state.ballWeight}g | ${profile.badge} | ${METHOD_PRESETS[state.method].label})`,
+        `- Bloem: ${fmt(c.flour)} g`,
+        `- Water: ${fmt(c.water)} g (${state.hydration}%)`,
+        `- Zout: ${fmt(c.salt)} g`,
+        `- ${yeastLabel()}: ${fmt(c.yeast)} g`,
+        c.sugar > 0 ? `- Suiker/honing: ${fmt(c.sugar)} g` : null,
+        c.oil > 0 ? `- Olijfolie: ${fmt(c.oil)} g` : null,
+        `Bakken: ${profile.temp}, ${profile.time}`
+      ].filter(Boolean).join('\n');
+      navigator.clipboard.writeText(text).then(() => showToast('Pizzarecept gekopieerd!'));
+    });
+
+    document.getElementById('copySdBtn').addEventListener('click', () => {
+      const c = calcSourdough();
+      const text = [
+        `Same-Day Sourdough (${state.sdLoaves} ${state.sdLoaves === 1 ? 'brood' : 'broden'})`,
+        `- Broodbloem: ${fmt(c.flour)} g`,
+        `- Water: ${fmt(c.water)} g (${state.sdHydration}%)`,
+        `- Actieve starter: ${fmt(c.starter)} g (${state.sdStarter}%)`,
+        `- Zout: ${fmt(c.salt)} g (${fmt(state.sdSalt)}%)`,
+        `Totaal: ${fmt(c.total)} g`
+      ].join('\n');
+      navigator.clipboard.writeText(text).then(() => showToast('Sourdough-recept gekopieerd!'));
+    });
+
+    document.getElementById('modalCancelBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (pendingAction) pendingAction();
+      closeConfirmModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
