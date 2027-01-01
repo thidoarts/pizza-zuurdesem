@@ -49,7 +49,6 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    /* Custom slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -254,11 +253,11 @@
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Suiker / honing (%)</span>
-              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="1" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
+              <input id="sugarPct" type="number" min="0" max="5" step="0.1" value="0" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
             <label class="space-y-1">
               <span class="text-xs text-zinc-400">Olijfolie (%)</span>
-              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="2" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
+              <input id="oilPct" type="number" min="0" max="6" step="0.1" value="0.5" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700/80 px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-orange-500 transition" />
             </label>
           </div>
         </div>
@@ -388,7 +387,84 @@
       });
     }
 
-    const STORAGE_KEY = 'pizza_sourdough_calc_v4';
+    const STORAGE_KEY = 'pizza_sourdough_calc_v5';
+
+    // Originele receptpercentages (basis per fermentatiemethode)
+    const METHOD_PRESETS = {
+      '3day':    { label: '3-Daagse Fermentatie', yeastPct: 0.2,  hydration: 65, saltPct: 2.5, sugarPct: 1,   oilPct: 2 },
+      'sameday': { label: 'Same-Day Dough',       yeastPct: 0.8,  hydration: 62, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 },
+      'poolish': { label: 'Poolish (Vito Iacopelli)', yeastPct: 0.35, hydration: 70, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 }
+    };
+
+    // Bakmethode-informatie en aanpassingen t.o.v. de originele recepten
+    const OVEN_PROFILES = {
+      'kamado-stone': {
+        badge: 'Kamado · Pizzasteen',
+        temp: '350–400 °C',
+        tempShort: '350–400°',
+        time: '2–3 min',
+        preheat: '45 min indirect/met conveggtor + pizzasteen omhoog geplaatst.',
+        impact: 'Hoge temperatuur kleurt de korst vanzelf; suiker en olie worden verlaagd om verbranden te voorkomen.'
+      },
+      'kamado-plancha': {
+        badge: 'Kamado · Plancha (½)',
+        temp: '280–330 °C',
+        tempShort: '280–330°',
+        time: '3–4 min',
+        preheat: '30 min rustig opwarmen; niet te hoog stoken.',
+        impact: 'Gietijzer geleidt warmte direct; iets minder hydratatie en geen extra suiker voorkomen een verbrande bodem.'
+      },
+      'kamado-pan': {
+        badge: 'Kamado · Gietijzeren pan',
+        temp: '250–290 °C',
+        tempShort: '250–290°',
+        time: '8–12 min',
+        preheat: 'Indirecte opstelling (plate setter erin); pan licht invetten met olijfolie.',
+        impact: 'Langere baktijd in de pan vraagt om +5% hydratatie en 2% olijfolie voor een luchtige, knapperige bodem.'
+      },
+      'hetelucht': {
+        badge: 'Heteluchtoven',
+        temp: '240–250 °C (max)',
+        tempShort: '240–250°',
+        time: '8–11 min',
+        preheat: '30–45 min op hoogste stand (bij voorkeur met bakstaal of steen).',
+        impact: 'Lagere oventemperatuur vraagt om iets meer water, suiker en olie zodat het deeg niet uitdroogt en mooi bruint.'
+      }
+    };
+
+    // Gecombineerde tabel: origineel recept aangepast aan bakmethode
+    function getRecommendedPreset(ovenKey, methodKey) {
+      const base = METHOD_PRESETS[methodKey];
+      const matrix = {
+        'kamado-stone': {
+          '3day':    { hydration: 65, saltPct: 2.5, yeastPct: 0.2,  sugarPct: 0,   oilPct: 0.5 },
+          'sameday': { hydration: 62, saltPct: 2.5, yeastPct: 0.8,  sugarPct: 0,   oilPct: 0.5 },
+          'poolish': { hydration: 68, saltPct: 2.5, yeastPct: 0.35, sugarPct: 0.5, oilPct: 0 }
+        },
+        'kamado-plancha': {
+          '3day':    { hydration: 63, saltPct: 2.5, yeastPct: 0.2,  sugarPct: 0,   oilPct: 0.5 },
+          'sameday': { hydration: 60, saltPct: 2.5, yeastPct: 0.8,  sugarPct: 0,   oilPct: 0.5 },
+          'poolish': { hydration: 66, saltPct: 2.5, yeastPct: 0.35, sugarPct: 0.5, oilPct: 0 }
+        },
+        'kamado-pan': {
+          '3day':    { hydration: 70, saltPct: 2.5, yeastPct: 0.2,  sugarPct: 0.5, oilPct: 2 },
+          'sameday': { hydration: 67, saltPct: 2.5, yeastPct: 0.8,  sugarPct: 0.5, oilPct: 2 },
+          'poolish': { hydration: 73, saltPct: 2.5, yeastPct: 0.35, sugarPct: 0.5, oilPct: 2 }
+        },
+        'hetelucht': {
+          '3day':    { hydration: 70, saltPct: 2.5, yeastPct: 0.2,  sugarPct: 1,   oilPct: 2 },
+          'sameday': { hydration: 67, saltPct: 2.5, yeastPct: 0.8,  sugarPct: 0.5, oilPct: 2 },
+          'poolish': { hydration: 72, saltPct: 2.5, yeastPct: 0.35, sugarPct: 0.5, oilPct: 1.5 }
+        }
+      };
+      return matrix[ovenKey]?.[methodKey] || {
+        hydration: base.hydration,
+        saltPct: base.saltPct,
+        yeastPct: base.yeastPct,
+        sugarPct: base.sugarPct,
+        oilPct: base.oilPct
+      };
+    }
 
     const DEFAULT_STATE = {
       activeTab: 'pizza',
@@ -401,8 +477,8 @@
       hydration: 65,
       saltPct: 2.5,
       yeastPct: 0.2,
-      sugarPct: 1,
-      oilPct: 2,
+      sugarPct: 0,
+      oilPct: 0.5,
       pizzaChecks: {},
       sdVariation: 'classic',
       sdLoaves: 1,
@@ -411,51 +487,6 @@
       sdStarter: 20,
       sdSalt: 2,
       sdChecks: {}
-    };
-
-    const OVEN_PROFILES = {
-      'kamado-stone': {
-        badge: 'Kamado · Pizzasteen',
-        temp: '350–400 °C',
-        tempShort: '350–400°',
-        time: '2–3 min',
-        preheat: '45 min indirect/met conveggtor + pizzasteen omhoog geplaatst.',
-        impact: 'Steen geeft gelijkmatige, droge onderwarmte zonder de bodem te verbranden. Ideaal voor 60–65% hydratatie.',
-        preset: { hydration: 65, saltPct: 2.5, sugarPct: 1, oilPct: 2 }
-      },
-      'kamado-plancha': {
-        badge: 'Kamado · Plancha (½)',
-        temp: '280–330 °C',
-        tempShort: '280–330°',
-        time: '3–4 min',
-        preheat: '30 min rustig opwarmen; niet te hoog stoken.',
-        impact: 'Gietijzer geleidt warmte veel sneller dan steen. Houd iets lagere temperatuur aan om verbranden van de bodem te voorkomen.',
-        preset: { hydration: 62, saltPct: 2.5, sugarPct: 0, oilPct: 1 }
-      },
-      'kamado-pan': {
-        badge: 'Kamado · Gietijzeren pan',
-        temp: '250–290 °C',
-        tempShort: '250–290°',
-        time: '8–12 min',
-        preheat: 'Indirecte opstelling (plate setter erin); pan licht invetten met olijfolie.',
-        impact: 'Deeg hoeft niet op een schep te schuiven, dus hogere hydratatie (70–75%) werkt uitstekend voor een dikke, luchtige panpizza.',
-        preset: { hydration: 72, saltPct: 2.5, sugarPct: 0.5, oilPct: 2 }
-      },
-      'hetelucht': {
-        badge: 'Heteluchtoven',
-        temp: '240–250 °C (max)',
-        tempShort: '240–250°',
-        time: '8–11 min',
-        preheat: '30–45 min op hoogste stand (bij voorkeur met bakstaal of steen).',
-        impact: 'Langere baktijd vraagt om iets hogere hydratatie en een beetje olie/suiker voor kleuring en om uitdrogen te voorkomen.',
-        preset: { hydration: 70, saltPct: 2.5, sugarPct: 1, oilPct: 2 }
-      }
-    };
-
-    const METHOD_PRESETS = {
-      '3day': { label: '3-Daagse Fermentatie', yeastPct: 0.2, hydration: 65, saltPct: 2.5, sugarPct: 1, oilPct: 2 },
-      'sameday': { label: 'Same-Day Dough', yeastPct: 0.8, hydration: 62, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 },
-      'poolish': { label: 'Poolish (Vito Iacopelli)', yeastPct: 0.35, hydration: 70, saltPct: 2.5, sugarPct: 0.5, oilPct: 1.5 }
     };
 
     let state = loadState();
@@ -732,8 +763,8 @@
     document.getElementById('resetBtn').addEventListener('click', () => {
       openConfirmModal(
         'Alles resetten?',
-        'Alle waarden worden teruggezet naar standaard (Kamado + Pizzasteen, 65% hydratatie, Instant Dry, 3-daags).',
-        ['Kamado + Pizzasteen', 'Instant Dry gist', '65% hydratatie', '1% suiker · 2% olijfolie'],
+        'Alle waarden worden teruggezet naar standaard (Kamado + Pizzasteen, 3-daags, Instant Dry).',
+        ['Kamado + Pizzasteen', 'Instant Dry gist', '65% hydratatie · 0% suiker · 0,5% olie'],
         () => {
           state = structuredClone(DEFAULT_STATE);
           saveState();
@@ -748,13 +779,14 @@
         if (nextOven === state.ovenMode) return;
         const pKey = nextOven === 'kamado' ? `kamado-${state.kamadoUtensil}` : 'hetelucht';
         const p = OVEN_PROFILES[pKey];
+        const rec = getRecommendedPreset(pKey, state.method);
         openConfirmModal(
           `Wisselen naar ${p.badge}?`,
-          'Wil je ook de aanbevolen bakkerspercentages voor deze bakmethode overnemen?',
-          [`Hydratatie: ${p.preset.hydration}%`, `Zout: ${fmt(p.preset.saltPct)}%`, `Suiker: ${fmt(p.preset.sugarPct)}%`, `Olijfolie: ${fmt(p.preset.oilPct)}%`],
+          `De percentages van ${METHOD_PRESETS[state.method].label} worden aangepast voor deze bakmethode.`,
+          [`Hydratatie: ${rec.hydration}%`, `Zout: ${fmt(rec.saltPct)}%`, `Suiker/honing: ${fmt(rec.sugarPct)}%`, `Olijfolie: ${fmt(rec.oilPct)}%`],
           () => {
             state.ovenMode = nextOven;
-            Object.assign(state, p.preset);
+            Object.assign(state, rec);
             saveState();
             renderAll();
           }
@@ -766,14 +798,16 @@
       btn.addEventListener('click', () => {
         const nextUtensil = btn.dataset.utensil;
         if (nextUtensil === state.kamadoUtensil) return;
-        const p = OVEN_PROFILES[`kamado-${nextUtensil}`];
+        const pKey = `kamado-${nextUtensil}`;
+        const p = OVEN_PROFILES[pKey];
+        const rec = getRecommendedPreset(pKey, state.method);
         openConfirmModal(
           `Wisselen naar ${p.badge}?`,
-          'Wil je de instellingen aanpassen aan deze Kamado-ondergrond?',
-          [`Hydratatie: ${p.preset.hydration}%`, `Zout: ${fmt(p.preset.saltPct)}%`, `Suiker: ${fmt(p.preset.sugarPct)}%`, `Olijfolie: ${fmt(p.preset.oilPct)}%`],
+          `De percentages van ${METHOD_PRESETS[state.method].label} worden aangepast aan deze Kamado-ondergrond.`,
+          [`Hydratatie: ${rec.hydration}%`, `Zout: ${fmt(rec.saltPct)}%`, `Suiker/honing: ${fmt(rec.sugarPct)}%`, `Olijfolie: ${fmt(rec.oilPct)}%`],
           () => {
             state.kamadoUtensil = nextUtensil;
-            Object.assign(state, p.preset);
+            Object.assign(state, rec);
             saveState();
             renderAll();
           }
@@ -786,17 +820,15 @@
         const nextMethod = btn.dataset.method;
         if (nextMethod === state.method) return;
         const m = METHOD_PRESETS[nextMethod];
+        const pKey = getOvenProfileKey();
+        const rec = getRecommendedPreset(pKey, nextMethod);
         openConfirmModal(
           `Wisselen naar ${m.label}?`,
-          'De bijbehorende bakkerspercentages en bereidingsstappen worden bijgewerkt.',
-          [`Gist: ${fmt(m.yeastPct)}%`, `Hydratatie: ${m.hydration}%`, `Zout: ${fmt(m.saltPct)}%`, `Suiker: ${fmt(m.sugarPct)}%`, `Olijfolie: ${fmt(m.oilPct)}%`],
+          `Aangepast aan jouw bakmethode (${OVEN_PROFILES[pKey].badge}).`,
+          [`Gist: ${fmt(rec.yeastPct)}%`, `Hydratatie: ${rec.hydration}%`, `Zout: ${fmt(rec.saltPct)}%`, `Suiker/honing: ${fmt(rec.sugarPct)}%`, `Olijfolie: ${fmt(rec.oilPct)}%`],
           () => {
             state.method = nextMethod;
-            state.yeastPct = m.yeastPct;
-            state.hydration = m.hydration;
-            state.saltPct = m.saltPct;
-            state.sugarPct = m.sugarPct;
-            state.oilPct = m.oilPct;
+            Object.assign(state, rec);
             saveState();
             renderAll();
           }
