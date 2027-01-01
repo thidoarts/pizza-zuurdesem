@@ -1,1 +1,24 @@
-
+{
+  "name": "Pizza & Sourdough Calculator",
+  "short_name": "Deeg Calc",
+  "description": "Pizza & zuurdesem deeg calculator met praktische NL-gewichten.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
