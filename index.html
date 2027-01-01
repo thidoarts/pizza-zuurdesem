@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pizza &amp; Sourdough Calculator</title>
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <meta name="theme-color" content="#18181b" />
@@ -40,9 +41,13 @@
       font-weight: 700;
     }
     .pill-active {
-      background-color: rgba(249, 115, 22, 0.18);
-      border-color: #f97316;
-      color: #fdba74;
+      background-color: rgba(249, 115, 22, 0.18) !important;
+      border-color: #f97316 !important;
+      color: #fb923c !important;
+      font-weight: 600;
+    }
+    .pill-active span {
+      color: #fdba74 !important;
     }
   </style>
 </head>
@@ -299,6 +304,12 @@
   </div>
 
   <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
     const STORAGE_KEY = 'pizza_sourdough_calc_v3';
 
     const DEFAULT_STATE = {
